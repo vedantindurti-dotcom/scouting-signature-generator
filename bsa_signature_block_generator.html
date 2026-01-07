@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scouting Signature Block Generator</title>
+  <style>
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: #f5f5f5;
+      padding: 40px;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    p.sub {
+      color: #555;
+      margin-bottom: 25px;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      font-size: 15px;
+      font-weight: bold;
+      background-color: #003f87;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #002d63;
+    }
+    .output {
+      margin-top: 35px;
+      padding: 20px;
+      border: 1px solid #ddd;
+      background: #fafafa;
+      white-space: pre-line;
+    }
+    .signature {
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Scouting Signature Block Generator</h1>
+    <p class="sub">Generate a professional email signature block for scouting-related correspondence. This tool is not affiliated with or endorsed by any scouting organization.</p>
+
+    <label for="name">Full Name</label>
+    <input id="name" type="text" placeholder="First Last" />
+
+    <label for="position">Position / Leadership Role</label>
+    <input id="position" type="text" placeholder="Senior Patrol Leader, Eagle Scout, etc." />
+
+    <label for="unit">Unit / Troop / Crew</label>
+    <input id="unit" type="text" placeholder="Troop 123, Crew 456" />
+
+    <label for="accolades">Accolades & Achievements</label>
+    <textarea id="accolades" rows="4" placeholder="Eagle Scout (2024), NYLT Graduate, Order of the Arrow"></textarea>
+
+    <label for="logo">Optional Logo (PNG/JPG, personal use)</label>
+    <input id="logo" type="file" accept="image/png, image/jpeg" />
+
+    <label for="location">Council / City, State</label>
+    <input id="location" type="text" placeholder="Capitol Area Council | Austin, TX" />
+
+    <button onclick="generateSignature()">Generate Signature Block</button>
+
+    <div class="output">
+      <div id="signature" class="signature"></div>
+    </div>
+  </div>
+
+  <script>
+    function generateSignature() {
+      const name = document.getElementById('name').value;
+      const position = document.getElementById('position').value;
+      const unit = document.getElementById('unit').value;
+      const accolades = document.getElementById('accolades').value;
+      const location = document.getElementById('location').value;
+      const logoInput = document.getElementById('logo');
+
+      let logoHTML = '';
+      if (logoInput.files && logoInput.files[0]) {
+        const logoURL = URL.createObjectURL(logoInput.files[0]);
+        logoHTML = `<img src="${logoURL}" alt="User Provided Logo" style="width:80px; height:auto;">`;
+      }
+
+      const signatureHTML = `
+        <div style="display:flex; align-items:flex-start; gap:15px;">
+          ${logoHTML}
+          <div style="line-height:1.5; font-family:Georgia, 'Times New Roman', serif;">
+            <strong>${name}</strong><br>
+            ${position}<br>
+            ${unit}<br>
+            ${accolades ? accolades + '<br>' : ''}
+            ${location}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('signature').innerHTML = signatureHTML;
+    }
+  </script>
+</body>
+</html>
